@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alpine Linux — Telegram Mini App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="assets/libv86.js"></script>
+</head>
+<body>
+    <div id="loader-screen">
+        <div class="terminal-box">
+            <div class="loader-title">ALPINE LINUX (x86 / 32-bit)</div>
+            <div id="loader-status">Инициализация кэша...</div>
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+            <div class="loader-hint">Первый запуск скачает образ (~49 МБ) в память устройства. Далее — запуск за 3 сек.</div>
+        </div>
+    </div>
+
+    <div id="app-container">
+        <header id="top-bar">
+            <span class="os-badge" id="status-badge">● Alpine 32-bit</span>
+            <div class="top-actions">
+                <button id="btn-save" title="Сохранить точку (Чекпоинт)">💾</button>
+                <button id="btn-restore" title="Откатить к точке сохранения">⏪</button>
+                <button id="btn-keyboard" title="Клавиатура">⌨️</button>
+                <button id="btn-paste" title="Вставить из буфера">📋</button>
+                <button id="btn-reset" title="Перезагрузить с нуля">🔄</button>
+            </div>
+        </header>
+
+        <div id="screen-container">
+            <div id="v86-text-screen" style="white-space: pre; font: 14px monospace; line-height: 14px;"></div>
+            <canvas id="v86-canvas" style="display: none;"></canvas>
+        </div>
+
+        <input type="text" id="mobile-input" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false">
+
+        <div id="mobile-toolbar">
+            <button data-key="Escape">Esc</button>
+            <button data-key="Tab">Tab</button>
+            <button id="mod-ctrl" class="modifier">Ctrl</button>
+            <button id="mod-alt" class="modifier">Alt</button>
+            <button data-char="/">/</button>
+            <button data-char="-">-</button>
+            <button data-char="|">|</button>
+            <button data-char="~">~</button>
+            <button data-key="ArrowUp">↑</button>
+            <button data-key="ArrowDown">↓</button>
+            <button data-key="ArrowLeft">←</button>
+            <button data-key="ArrowRight">→</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

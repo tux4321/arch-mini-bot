@@ -1,0 +1,165 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #0d1117;
+    color: #c9d1d9;
+    font-family: monospace;
+    overflow: hidden;
+}
+
+#loader-screen {
+    position: fixed;
+    inset: 0;
+    background: #0d1117;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.terminal-box {
+    width: 100%;
+    max-width: 420px;
+    border: 1px solid #30363d;
+    background: #161b22;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.loader-title {
+    color: #58a6ff;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#loader-status {
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #8b949e;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #21262d;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #238636;
+    transition: width 0.2s ease;
+}
+
+.loader-hint {
+    font-size: 11px;
+    color: #6e7681;
+    line-height: 1.4;
+}
+
+#app-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+#top-bar {
+    height: 36px;
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    flex-shrink: 0;
+}
+
+.os-badge {
+    font-size: 12px;
+    color: #3fb950;
+    font-weight: bold;
+}
+
+.top-actions button {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 4px;
+}
+
+#screen-container {
+    flex: 1;
+    background: #000;
+    overflow: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 6px;
+    position: relative;
+}
+
+#v86-text-screen {
+    color: #e6edf3;
+    transform-origin: top left;
+}
+
+#mobile-input {
+    position: fixed;
+    top: -100px;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#mobile-toolbar {
+    height: 40px;
+    background: #161b22;
+    border-top: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    padding: 0 6px;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+#mobile-toolbar button {
+    background: #21262d;
+    border: 1px solid #30363d;
+    color: #f0f6fc;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#mobile-toolbar button.active {
+    background: #1f6feb;
+    border-color: #58a6ff;
+    color: #fff;
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+    #mobile-toolbar, #btn-keyboard {
+        display: none;
+    }
+}
