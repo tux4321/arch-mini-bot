@@ -34,7 +34,7 @@ function triggerHaptic(style = "light") {
 
 function showToast(msg) {
     const badge = document.getElementById("status-badge");
-    const oldText = "● Alpine 32-bit";
+    const oldText = "● Arch Linux 32-bit";
     badge.textContent = msg;
     badge.style.color = "#58a6ff";
     setTimeout(() => {
@@ -129,14 +129,38 @@ let emulator = null;
 async function loadSplitState(parts, onProgress) {
     const buffers = [];
     let totalBytes = 0;
+    const totalExpected = 206 * 1024 * 1024;
+    let loadedAll = 0;
+
     for (let i = 0; i < parts.length; i++) {
-        onProgress(Math.round((i / parts.length) * 90), `Загрузка снимка (${i + 1}/${parts.length})...`);
         const res = await fetch(parts[i]);
         if (!res.ok) throw new Error(`Не найден файл ${parts[i]}`);
-        const buf = await res.arrayBuffer();
-        buffers.push(new Uint8Array(buf));
-        totalBytes += buf.byteLength;
+        const reader = res.body.getReader();
+        const chunks = [];
+        let partBytes = 0;
+
+        while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            partBytes += value.length;
+            loadedAll += value.length;
+            const percent = Math.min(98, Math.round((loadedAll / totalExpected) * 100));
+            const mb = (loadedAll / 1024 / 1024).toFixed(1);
+            onProgress(percent, `Загрузка снимка (${i + 1}/${parts.length}): ${percent}% (${mb} МБ)`);
+        }
+
+        const partBuf = new Uint8Array(partBytes);
+        let pos = 0;
+        for (const c of chunks) {
+            partBuf.set(c, pos);
+            pos += c.length;
+        }
+        buffers.push(partBuf);
+        totalBytes += partBytes;
     }
+
+    onProgress(99, "Сборка и распаковка системы...");
     const merged = new Uint8Array(totalBytes);
     let offset = 0;
     for (const b of buffers) {
@@ -173,7 +197,6 @@ async function startLinux() {
             screen_container: document.getElementById("screen-container"),
             bios: { url: "assets/seabios.bin" },
             vga_bios: { url: "assets/vgabios.bin" },
-            cdrom: { url: "assets/arch32.iso", async: true },
             initial_state: { buffer: stateBuffer },
             network_relay_url: "wss://relay.widgetry.org/",
             autostart: true,
